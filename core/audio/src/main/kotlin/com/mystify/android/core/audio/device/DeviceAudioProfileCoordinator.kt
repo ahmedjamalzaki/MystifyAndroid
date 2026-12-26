@@ -14,7 +14,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -60,7 +59,6 @@ class DeviceAudioProfileCoordinator @Inject constructor(
             loadAndActivateDevice(initial, persistPrevious = false)
 
             outputMonitor.activeDevice
-                .distinctUntilChanged()
                 .collect { device ->
                     if (device.deviceId != _currentProfile.value.deviceId) {
                         loadAndActivateDevice(device, persistPrevious = true)
