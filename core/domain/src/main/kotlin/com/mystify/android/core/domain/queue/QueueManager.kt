@@ -738,8 +738,9 @@ class QueueManager(
         }
         val current = currentTrackLocked() ?: return 0L
         val nextItem = buildUpcomingRefs().firstOrNull { it.track.playable } ?: return 0L
-        val nextIsImmediateContext = nextItem.source is UpcomingSource.Context &&
-            nextItem.source.index == contextIndex + 1
+        val nextSource = nextItem.source
+        val nextIsImmediateContext = nextSource is UpcomingSource.Context &&
+            nextSource.index == contextIndex + 1
         ShuffleEngine.computeCrossfadeMs(
             current = current,
             next = nextItem.track,
