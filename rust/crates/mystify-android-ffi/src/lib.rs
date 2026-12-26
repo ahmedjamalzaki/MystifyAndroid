@@ -45,22 +45,22 @@ mod android_ctx {
 
 #[derive(Debug, thiserror::Error, uniffi::Error)]
 pub enum MystifyFfiError {
-    #[error("{message}")]
-    Message { message: String },
+    #[error("{detail}")]
+    Failure { detail: String },
 }
 
 impl From<SpotifyError> for MystifyFfiError {
     fn from(value: SpotifyError) -> Self {
-        Self::Message {
-            message: value.to_string(),
+        Self::Failure {
+            detail: value.to_string(),
         }
     }
 }
 
 impl MystifyFfiError {
-    fn msg(message: impl Into<String>) -> Self {
-        Self::Message {
-            message: message.into(),
+    fn msg(detail: impl Into<String>) -> Self {
+        Self::Failure {
+            detail: detail.into(),
         }
     }
 }
