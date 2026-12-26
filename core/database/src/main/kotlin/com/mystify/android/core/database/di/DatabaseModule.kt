@@ -8,15 +8,6 @@ import com.mystify.android.core.database.dao.ListeningHistoryDao
 import com.mystify.android.core.database.dao.SavedSessionDao
 import com.mystify.android.core.database.dao.SnoozedTrackDao
 import com.mystify.android.core.database.dao.ThemePresetDao
-import com.mystify.android.core.database.repository.RoomDeviceAudioProfileRepository
-import com.mystify.android.core.database.repository.RoomListeningHistoryRepository
-import com.mystify.android.core.database.repository.RoomSessionRepository
-import com.mystify.android.core.database.repository.RoomSnoozeRepository
-import com.mystify.android.core.domain.repository.DeviceAudioProfileRepository
-import com.mystify.android.core.domain.repository.ListeningHistoryRepository
-import com.mystify.android.core.domain.repository.SessionRepository
-import com.mystify.android.core.domain.repository.SnoozeRepository
-import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -65,33 +56,4 @@ object DatabaseModule {
     @Provides
     fun provideSnoozedTrackDao(db: MystifyDatabase): SnoozedTrackDao =
         db.snoozedTrackDao()
-}
-
-@Module
-@InstallIn(SingletonComponent::class)
-abstract class RepositoryModule {
-
-    @Binds
-    @Singleton
-    abstract fun bindSnoozeRepository(
-        impl: RoomSnoozeRepository,
-    ): SnoozeRepository
-
-    @Binds
-    @Singleton
-    abstract fun bindSessionRepository(
-        impl: RoomSessionRepository,
-    ): SessionRepository
-
-    @Binds
-    @Singleton
-    abstract fun bindDeviceAudioProfileRepository(
-        impl: RoomDeviceAudioProfileRepository,
-    ): DeviceAudioProfileRepository
-
-    @Binds
-    @Singleton
-    abstract fun bindListeningHistoryRepository(
-        impl: RoomListeningHistoryRepository,
-    ): ListeningHistoryRepository
 }

@@ -25,8 +25,7 @@ rootProject.name = "MystifyAndroid"
 include(
     ":app",
     ":core:model",
-    ":core:domain",
     ":core:database",
-    ":core:audio",
     ":core:designsystem",
+    ":core:rust-bridge",
 )

@@ -12,3 +12,8 @@
 local.properties
 *.keystore
 *.jks
+rust/target/
+rust/tools/uniffi-bindgen/target/
+app/src/main/jniLibs/
+core/rust-bridge/src/main/kotlin/uniffi/
+core/database/schemas/

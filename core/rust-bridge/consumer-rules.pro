@@ -1,0 +1,4 @@
+-keep class com.sun.jna.** { *; }
+-keep class * implements com.sun.jna.** { *; }
+-keep class uniffi.mystify_android.** { *; }
+-keep class com.mystify.android.core.rust.MystifyRustBridge { *; }

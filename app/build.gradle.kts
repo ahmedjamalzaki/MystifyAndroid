@@ -16,8 +16,12 @@ android {
         applicationId = "com.mystify.android"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0-alpha"
+
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
     }
 
     buildTypes {
@@ -48,10 +52,9 @@ kotlin {
 
 dependencies {
     implementation(project(":core:model"))
-    implementation(project(":core:domain"))
     implementation(project(":core:database"))
-    implementation(project(":core:audio"))
     implementation(project(":core:designsystem"))
+    implementation(project(":core:rust-bridge"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
